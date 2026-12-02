@@ -37,6 +37,14 @@
     |   |-- canFrequencies
     |   |-- lapCounterStatus
     |   +-- lapCounterLaps
+    |-- monitor
+    |   |-- setup
+    |   |-- state
+    |   |-- alive
+    |   |-- log
+    |   |-- cpu
+    |   |-- ram
+    |   +-- connection
     |-- command
     |   |-- steer
     |   +-- steerStatus

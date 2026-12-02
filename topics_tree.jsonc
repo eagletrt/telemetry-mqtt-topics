@@ -18,34 +18,96 @@
     "description": "<vehicleId>",
     "qos": 0,
     "retain": false,
-    "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-    "publish_roles": ["0", "1", "2", "3", "4", "128", "129"],
-    "variables": ["vehicleId"],
+    "subscribe_roles": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "128",
+      "129"
+    ],
+    "publish_roles": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "128",
+      "129"
+    ],
+    "variables": [
+      "vehicleId"
+    ],
     "sub_topics": {
       "<deviceId>": {
         "alias": "DeviceId",
         "description": "<vehicleId>/<deviceId>",
         "qos": 0,
         "retain": false,
-        "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-        "publish_roles": ["0", "1", "2", "3", "4", "128", "129"],
-        "variables": ["deviceId"],
+        "subscribe_roles": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "128",
+          "129"
+        ],
+        "publish_roles": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "128",
+          "129"
+        ],
+        "variables": [
+          "deviceId"
+        ],
         "sub_topics": {
           "version": {
             "alias": "DeviceVersion",
             "description": "The payload contains the current CAN version hash of the device.",
             "qos": 1,
             "retain": true,
-            "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-            "publish_roles": ["0", "1", "2", "3", "4", "128", "129"]
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ]
           },
           "data": {
             "alias": "Data",
             "description": "<vehicleId>/<deviceId>/data",
             "qos": 0,
             "retain": false,
-            "subscribe_roles": ["0", "1", "2", "3", "4"],
-            "publish_roles": ["128", "129"],
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "publish_roles": [
+              "0",
+              "128",
+              "129"
+            ],
             "sub_topics": {
               "primary": {
                 "alias": "DataPrimary",
@@ -71,6 +133,14 @@
                 "alias": "DataGps",
                 "description": "Protobuffer data of gps network"
               },
+              "rtcm": {
+                "alias": "DataRtcm",
+                "description": "Raw RTCM3 frames (not protobuf) of the base station corrections"
+              },
+              "rtcmRef": {
+                "alias": "DataRtcmRef",
+                "description": "Last RTCM3 1005/1006 frame (position of the base antenna), retained: whoever switches to a base has its position at once"
+              },
               "brusa": {
                 "alias": "DataBrusa",
                 "description": "<vehicleId>/<deviceId>/data/brusa"
@@ -79,17 +149,88 @@
                 "alias": "DataTemporary",
                 "description": "Proto serialized with serializers, with unspecified and volatile structure."
               },
+              "laps": {
+                "alias": "DataLaps",
+                "description": "<vehicleId>/<deviceId>/data/laps",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "130"
+                ],
+                "sub_topics": {
+                  "last": {
+                    "alias": "DataLapsLast",
+                    "description": "<vehicleId>/<deviceId>/data/laps/last",
+                    "qos": 1,
+                    "retain": true,
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "130"
+                    ],
+                    "sub_topics": {
+                      "metaData": {
+                        "alias": "DataLapsLastMetaData",
+                        "description": "<vehicleId>/<deviceId>/data/laps/last/metaData",
+                        "qos": 1,
+                        "retain": true
+                      }
+                    }
+                  }
+                }
+              },
+              "odometer": {
+                "alias": "DataOdometer",
+                "description": "<vehicleId>/<deviceId>/data/odometer",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ]
+              },
               "cameraLogger": {
                 "alias": "DataCameraLogger",
                 "description": "<vehicleId>/<deviceId>/data/cameraLogger",
-                "subscribe_roles": ["0", "1", "2", "3", "4", "130"],
-                "publish_roles": ["128", "129"],
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "130"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ],
                 "sub_topics": {
                   "can": {
                     "alias": "DataCameraLoggerCan",
                     "description": "<vehicleId>/<deviceId>/data/cameraLogger/can",
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "130"],
-                    "publish_roles": ["128", "129"],
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "130"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ],
                     "sub_topics": {
                       "imuAngularRate": {
                         "alias": "DataCameraLoggerCanImuAngularRate",
@@ -128,8 +269,18 @@
                   "GPS": {
                     "alias": "DataCameraLoggerGps",
                     "description": "<vehicleId>/<deviceId>/data/cameraLogger/GPS",
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "130"],
-                    "publish_roles": ["128", "129"],
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "130"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ],
                     "sub_topics": {
                       "hpposllh": {
                         "alias": "DataCameraLoggerGpsHpposllh",
@@ -154,16 +305,34 @@
             "description": "<vehicleId>/<deviceId>/extra_data_to_log",
             "qos": 0,
             "retain": false,
-            "subscribe_roles": ["128", "129"],
-            "publish_roles": ["0", "1", "2", "3", "4"]
+            "subscribe_roles": [
+              "128",
+              "129"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
           },
           "extra_tlm_data": {
             "alias": "ExtraTlmData",
             "description": "<vehicleId>/<deviceId>/extra_tlm_data",
             "qos": 0,
             "retain": false,
-            "subscribe_roles": ["0", "1", "2", "3", "4"],
-            "publish_roles": ["128", "129"],
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "publish_roles": [
+              "128",
+              "129"
+            ],
             "sub_topics": {
               "vehicleState": {
                 "alias": "ExtraTlmDataVehicleState",
@@ -177,7 +346,65 @@
               "gpsMapOrigins": {
                 "alias": "ExtraTlmDataGpsMapOrigins",
                 "description": "Protobuffer data of gps map origins",
-                "subscribe_roles": ["0", "1", "2", "3", "4", "131"],
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "retain": true
+              },
+              "lapTimes": {
+                "alias": "ExtraTlmDataLapTimes",
+                "description": "Lap times of the running session",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ],
+                "retain": true
+              },
+              "lapRecords": {
+                "alias": "ExtraTlmDataLapRecords",
+                "description": "Lap records of the running session",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ],
+                "retain": true
+              },
+              "lapLayout": {
+                "alias": "ExtraTlmDataLapLayout",
+                "description": "Lap layout of the running session",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ],
                 "retain": true
               }
             }
@@ -185,15 +412,35 @@
           "last_update": {
             "alias": "DataLastUpdate",
             "description": "Sends the last update timestamp of the data",
-            "subscribe_roles": ["0", "1", "2", "3", "4"]
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
           },
           "status": {
             "alias": "Status",
             "description": "<vehicleId>/<deviceId>/status",
             "qos": 1,
             "retain": true,
-            "subscribe_roles": ["0", "1", "2", "3", "4"],
-            "publish_roles": ["0", "1", "2", "3", "4", "128", "129"],
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
             "sub_topics": {
               "info": {
                 "alias": "StatusInfo",
@@ -213,6 +460,14 @@
                 "alias": "StatusCanFrequencies",
                 "description": "<vehicleId>/<deviceId>/status/canFrequencies"
               },
+              "ntripBase": {
+                "alias": "StatusNtripBase",
+                "description": "<vehicleId>/<deviceId>/status/ntripBase"
+              },
+              "rtcmSource": {
+                "alias": "StatusRtcmSource",
+                "description": "<vehicleId>/<deviceId>/status/rtcmSource (JSON, retained): ack of the forwarder to the source command and periodic status of the RTCM it receives"
+              },
               "lapCounterStatus": {
                 "alias": "StatusLapCounterStatus",
                 "description": "<vehicleId>/<deviceId>/status/lapCounterStatus",
@@ -227,9 +482,9 @@
                   "131"
                 ]
               },
-              "lapCounterLaps": {
-                "alias": "StatusLapCounterLaps",
-                "description": "<vehicleId>/<deviceId>/status/lapCounterLaps",
+              "MongoManagerStatus": {
+                "alias": "StatusMongoManagerStatus",
+                "description": "MongoManager status",
                 "subscribe_roles": [
                   "0",
                   "1",
@@ -237,37 +492,121 @@
                   "3",
                   "4",
                   "128",
-                  "129",
+                  "129"
+                ],
+                "publish_roles": [
                   "131"
                 ]
               }
             }
           },
-          "as": {
-            "alias": "As",
-            "description": "<vehicleId>/<deviceId>/as",
+          "monitor": {
+            "alias": "Monitor",
+            "description": "<vehicleId>/<deviceId>/monitor",
+            "qos": 0,
+            "retain": false,
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "sub_topics": {
+              "setup": {
+                "alias": "MonitorSetup",
+                "description": "<vehicleId>/<deviceId>/monitor/setup: Service Monitoring Protocol, setup of the service (Monitor.Setup)",
+                "qos": 1,
+                "retain": true
+              },
+              "state": {
+                "alias": "MonitorState",
+                "description": "<vehicleId>/<deviceId>/monitor/state: Service Monitoring Protocol, state of the service (Monitor.State). OFFLINE is sent only as Last Will",
+                "qos": 1,
+                "retain": true
+              },
+              "alive": {
+                "alias": "MonitorAlive",
+                "description": "<vehicleId>/<deviceId>/monitor/alive: Service Monitoring Protocol, heartbeat (Monitor.Alive)",
+                "qos": 0,
+                "retain": false
+              },
+              "log": {
+                "alias": "MonitorLog",
+                "description": "<vehicleId>/<deviceId>/monitor/log: Service Monitoring Protocol, log messages (Monitor.Log)",
+                "qos": 1,
+                "retain": false
+              },
+              "cpu": {
+                "alias": "MonitorCpu",
+                "description": "<vehicleId>/<deviceId>/monitor/cpu: Service Monitoring Protocol, CPU statistics (Monitor.CpuStats)",
+                "qos": 0,
+                "retain": false
+              },
+              "ram": {
+                "alias": "MonitorRam",
+                "description": "<vehicleId>/<deviceId>/monitor/ram: Service Monitoring Protocol, RAM statistics (Monitor.RAMStats)",
+                "qos": 0,
+                "retain": false
+              },
+              "connection": {
+                "alias": "MonitorConnection",
+                "description": "<vehicleId>/<deviceId>/monitor/connection: Service Monitoring Protocol, connection statistics (Monitor.ConnectionStats)",
+                "qos": 0,
+                "retain": false
+              }
+            }
+          },
+          "commands": {
+            "alias": "AsCommands",
+            "description": "<vehicleId>/<deviceId>/asCommands",
             "qos": 2,
             "retain": false,
             "sub_topics": {
-              "commands": {
-                "alias": "AsCommands",
-                "description": "<vehicleId>/<deviceId>/as/commands",
-                "qos": 2,
-                "retain": false,
-                "sub_topics": {
-                  "setValues": {
-                    "alias": "AsCommandsSetValues",
-                    "description": "<vehicleId>/<deviceId>/as/commands/setValues",
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                    "publish_roles": ["0", "128", "130"]
-                  },
-                  "setStatus": {
-                    "alias": "AsCommandsSetStatus",
-                    "description": "<vehicleId>/<deviceId>/as/commands/setStatus",
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                    "publish_roles": ["0", "128", "130"]
-                  }
-                }
+              "setValues": {
+                "alias": "AsCommandsSetValues",
+                "description": "<vehicleId>/<deviceId>/asCommands/setValues",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "128",
+                  "130"
+                ]
+              },
+              "setStatus": {
+                "alias": "AsCommandsSetStatus",
+                "description": "<vehicleId>/<deviceId>/asCommands/setStatus",
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "128",
+                  "130"
+                ]
               }
             }
           },
@@ -276,25 +615,75 @@
             "description": "<vehicleId>/<deviceId>/fileTransaction/request",
             "qos": 2,
             "retain": false,
-            "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-            "publish_roles": ["0", "1", "2", "3", "4", "128", "129"]
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ]
           },
           "fileTransaction/response": {
             "alias": "FileTransactionResponse",
             "description": "<vehicleId>/<deviceId>/fileTransaction/response",
             "qos": 2,
             "retain": false,
-            "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-            "publish_roles": ["0", "1", "2", "3", "4", "128", "129"]
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ]
           },
           "fileTransaction/<transactionId>": {
             "alias": "FileTransaction",
             "description": "<vehicleId>/<deviceId>/fileTransaction/<transactionId>",
             "qos": 2,
             "retain": false,
-            "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-            "publish_roles": ["0", "1", "2", "3", "4", "128", "129"],
-            "variables": ["transactionId"],
+            "subscribe_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "publish_roles": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "128",
+              "129"
+            ],
+            "variables": [
+              "transactionId"
+            ],
             "sub_topics": {
               "begin": {
                 "alias": "FileTransactionBegin",
@@ -320,45 +709,158 @@
             "qos": 0,
             "retain": false,
             "sub_topics": {
+              "trackConfig": {
+                "alias": "InfoTrackConfig",
+                "description": "lap splitter and baseline configurations",
+                "qos": 0,
+                "retain": true,
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ]
+              },
               "version": {
                 "alias": "InfoVersion",
                 "description": "<vehicleId>/<deviceId>/info",
                 "qos": 0,
                 "retain": false,
-                "subscribe_roles": ["0", "1", "2", "3", "4"],
-                "publish_roles": ["128", "129"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "sub_topics": {
+                  "libcan": {
+                    "alias": "InfoVersionLibcan",
+                    "description": "libcan version hash",
+                    "qos": 0,
+                    "retain": true
+                  },
+                  "serializers": {
+                    "alias": "InfoVersionSerializers",
+                    "description": "serializers version hash",
+                    "qos": 0,
+                    "retain": true
+                  },
+                  "mqtt-topics": {
+                    "alias": "InfoVersionMqttTopics",
+                    "description": "mqtt-topics version hash",
+                    "qos": 0,
+                    "retain": true
+                  },
+                  "gpslib": {
+                    "alias": "InfoVersionGpslib",
+                    "description": "gpslib version hash",
+                    "qos": 0,
+                    "retain": true
+                  },
+                  "lib-communications": {
+                    "alias": "InfoVersionLibcommunications",
+                    "description": "lib-communications version hash",
+                    "qos": 0,
+                    "retain": true
+                  }
+                }
               },
               "user": {
                 "alias": "InfoUser",
                 "description": "<vehicleId>/<deviceId>/info",
                 "qos": 0,
                 "retain": false,
-                "subscribe_roles": ["0", "1", "2", "3", "4"],
-                "publish_roles": ["0", "1", "2", "3", "4", "128", "129"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ]
               },
               "telemetryReplay": {
                 "alias": "InfoTelemetryReplay",
                 "description": "<vehicleId>/<deviceId>/info",
                 "qos": 0,
                 "retain": false,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128"],
-                "publish_roles": ["128", "129"],
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ],
                 "sub_topics": {
                   "ready": {
                     "alias": "InfoTelemetryReplayReady",
                     "description": "Sent when the telemetry replay is ready",
                     "qos": 0,
                     "retain": false,
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "130"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "130"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ]
                   },
                   "start": {
                     "alias": "InfoTelemetryReplayStart",
                     "description": "Sent to start telemetry replay",
                     "qos": 0,
                     "retain": false,
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4", "130"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "130"
+                    ]
                   }
                 }
               },
@@ -367,8 +869,26 @@
                 "description": "<vehicleId>/<deviceId>/info",
                 "qos": 0,
                 "retain": false,
-                "subscribe_roles": ["0", "1", "2", "3", "4"],
-                "publish_roles": ["128", "129"],
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129",
+                  "131"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129",
+                  "131"
+                ],
                 "sub_topics": {
                   "started": {
                     "alias": "InfoSessionStarted",
@@ -389,6 +909,23 @@
                     "retain": false
                   }
                 }
+              },
+              "newLap": {
+                "alias": "InfoNewLap",
+                "description": "<vehicleId>/<deviceId>/info",
+                "qos": 0,
+                "retain": false,
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "publish_roles": [
+                  "128",
+                  "129"
+                ]
               }
             }
           },
@@ -411,26 +948,63 @@
                   "129",
                   "131"
                 ],
-                "publish_roles": ["0", "1", "2", "3", "4", "128", "129"],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
                 "sub_topics": {
                   "set": {
                     "alias": "ActionTelemetryConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/telemetryConfig/set",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "get": {
                     "alias": "ActionTelemetryConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/telemetryConfig/get",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "content": {
                     "alias": "ActionTelemetryConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/telemetryConfig/content",
                     "retain": true,
-                    "subscribe_roles": ["0", "1", "2", "3", "4"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ]
                   }
                 }
               },
@@ -441,21 +1015,75 @@
                   "set": {
                     "alias": "ActionSessionConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/sessionConfig/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "get": {
                     "alias": "ActionSessionConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/sessionConfig/get",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "content": {
                     "alias": "ActionSessionConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/sessionConfig/content",
                     "retain": true,
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "131"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   }
                 }
               },
@@ -466,21 +1094,50 @@
                   "set": {
                     "alias": "ActionCarConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/carConfig/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "get": {
                     "alias": "ActionCarConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/carConfig/get",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "content": {
                     "alias": "ActionCarConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/carConfig/content",
                     "retain": true,
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "131"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ]
                   }
                 }
               },
@@ -491,21 +1148,52 @@
                   "set": {
                     "alias": "ActionBaselineConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/baselineConfig/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "get": {
                     "alias": "ActionBaselineConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/baselineConfig/get",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "content": {
                     "alias": "ActionBaselineConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/baselineConfig/content",
                     "retain": true,
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "131"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   }
                 }
               },
@@ -516,20 +1204,47 @@
                   "set": {
                     "alias": "ActionHandcartSettingsSet",
                     "description": "<vehicleId>/<deviceId>/action/handcartSettings/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "get": {
                     "alias": "ActionHandcartSettingsGet",
                     "description": "<vehicleId>/<deviceId>/action/handcartSettings/get",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "content": {
                     "alias": "ActionHandcartSettingsContent",
                     "description": "<vehicleId>/<deviceId>/action/handcartSettings/content",
-                    "subscribe_roles": ["0", "1", "2", "3", "4"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ]
                   }
                 }
               },
@@ -540,21 +1255,48 @@
                   "set": {
                     "alias": "RawJsonConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/rawJsonConfig/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "get": {
                     "alias": "RawJsonConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/rawJsonConfig/get",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "128",
+                      "129"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
                   },
                   "content": {
                     "alias": "RawJsonConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/rawJsonConfig/content",
                     "retain": true,
-                    "subscribe_roles": ["0", "1", "2", "3", "4"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "publish_roles": [
+                      "128",
+                      "129"
+                    ]
                   }
                 }
               },
@@ -565,20 +1307,158 @@
                   "set": {
                     "alias": "ActionLapCounterConfigSet",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterConfig/set",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "get": {
                     "alias": "ActionLapCounterConfigGet",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterConfig/get",
-                    "subscribe_roles": ["128", "129", "131"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "content": {
                     "alias": "ActionLapCounterConfigContent",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterConfig/content",
-                    "subscribe_roles": ["0", "1", "2", "3", "4","131"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
+                  }
+                }
+              },
+              "ntripBaseConfig": {
+                "alias": "ActionNtripBaseConfig",
+                "description": "<vehicleId>/<deviceId>/action/ntripBaseConfig",
+                "sub_topics": {
+                  "set": {
+                    "alias": "ActionNtripBaseConfigSet",
+                    "description": "<vehicleId>/<deviceId>/action/ntripBaseConfig/set",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ]
+                  },
+                  "get": {
+                    "alias": "ActionNtripBaseConfigGet",
+                    "description": "<vehicleId>/<deviceId>/action/ntripBaseConfig/get",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ]
+                  },
+                  "content": {
+                    "alias": "ActionNtripBaseConfigContent",
+                    "description": "<vehicleId>/<deviceId>/action/ntripBaseConfig/content",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ]
+                  }
+                }
+              },
+              "rtcmSource": {
+                "alias": "ActionRtcmSource",
+                "description": "<vehicleId>/<deviceId>/action/rtcmSource",
+                "sub_topics": {
+                  "set": {
+                    "alias": "ActionRtcmSourceSet",
+                    "description": "<vehicleId>/<deviceId>/action/rtcmSource/set (JSON, retained): the server tells the forwarder which RTCM source to read (mqtt topic or ntrip profile)",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   }
                 }
               },
@@ -589,20 +1469,74 @@
                   "set": {
                     "alias": "ActionLapCounterTrackSet",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterTrack/set",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "get": {
                     "alias": "ActionLapCounterTrackGet",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterTrack/get",
-                    "subscribe_roles": ["128", "129"],
-                    "publish_roles": ["0", "1", "2", "3", "4"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   },
                   "content": {
                     "alias": "ActionLapCounterTrackContent",
                     "description": "<vehicleId>/<deviceId>/action/lapCounterTrack/content",
-                    "subscribe_roles": ["0", "1", "2", "3", "4", "131"],
-                    "publish_roles": ["128", "129"]
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ]
                   }
                 }
               },
@@ -610,36 +1544,106 @@
                 "alias": "ActionKill",
                 "description": "<vehicleId>/<deviceId>/action/kill",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "start": {
                 "alias": "ActionStart",
                 "description": "<vehicleId>/<deviceId>/action/start",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "reset": {
                 "alias": "ActionReset",
                 "description": "<vehicleId>/<deviceId>/action/reset",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "stop": {
                 "alias": "ActionStop",
                 "description": "<vehicleId>/<deviceId>/action/stop",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "startBaseline": {
                 "alias": "ActionStartBaseline",
                 "description": "<vehicleId>/<deviceId>/action/start_baseline",
                 "qos": 0,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "stopBaseline": {
                 "alias": "ActionStopBaseline",
@@ -655,84 +1659,897 @@
                   "129",
                   "131"
                 ],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "precharge": {
                 "alias": "ActionPrecharge",
                 "description": "<vehicleId>/<deviceId>/action/precharge",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "balance": {
                 "alias": "ActionBalance",
                 "description": "<vehicleId>/<deviceId>/action/balance",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "stopBalance": {
                 "alias": "ActionStopBalance",
                 "description": "<vehicleId>/<deviceId>/action/stopBalance",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "charge": {
                 "alias": "ActionCharge",
                 "description": "<vehicleId>/<deviceId>/action/charge",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "stopCharge": {
                 "alias": "ActionStopCharge",
                 "description": "<vehicleId>/<deviceId>/action/stopCharge",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
               "raw": {
                 "alias": "ActionRaw",
                 "description": "<vehicleId>/<deviceId>/action/raw",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4", "128", "129"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ]
               },
               "resetLapcounter": {
                 "alias": "ActionResetLapCounter",
                 "description": "<vehicleId>/<deviceId>/action/resetLapcounter",
                 "qos": 2,
-                "subscribe_roles": ["0", "1", "2", "3", "4", "128", "129"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
               },
-              "setLapcounterStatus": {
-                "alias": "ActionSetLapCounterStatus",
-                "description": "<vehicleId>/<deviceId>/action/setLapcounterStatus",
+              "canSend": {
+                "alias": "ActionCanSend",
+                "description": "<vehicleId>/<deviceId>/action/canSend, trigger to send can messages, content is a list of can messages to send",
                 "qos": 2,
-                "subscribe_roles": ["128", "129", "131"],
-                "publish_roles": ["0", "1", "2", "3", "4"]
+                "subscribe_roles": [
+                  "0",
+                  "128",
+                  "129"
+                ],
+                "publish_roles": [
+                  "0"
+                ],
+                "sub_topics": {
+                  "content": {
+                    "alias": "ActionCanSendContent",
+                    "description": "<vehicleId>/<deviceId>/action/canSend/content, list of can messages to send",
+                    "qos": 2,
+                    "retain": true,
+                    "subscribe_roles": [
+                      "0"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "128",
+                      "129"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "query": {
+            "alias": "QueryPlain",
+            "description": "base query node, transactionId needed",
+            "qos": 0,
+            "retain": false,
+            "sub_topics": {
+              "<transactionId>": {
+                "alias": "Query",
+                "description": "<vehicleId>/<deviceId>/query/<transactionId>",
+                "qos": 0,
+                "retain": false,
+                "subscribe_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "publish_roles": [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "131"
+                ],
+                "variables": [
+                  "transactionId"
+                ],
+                "sub_topics": {
+                  "request": {
+                    "alias": "QueryInfluxRequest",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/request",
+                    "qos": 1,
+                    "subscribe_roles": [
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ]
+                  },
+                  "status": {
+                    "alias": "QueryInfluxStatus",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/Influx/status",
+                    "qos": 1
+                  },
+                  "data": {
+                    "alias": "QueryInfluxData",
+                    "description": "get influx data",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryInfluxDataGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/InfluxData/get"
+                      },
+                      "set": {
+                        "alias": "QueryInfluxDataSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/InfluxData/set"
+                      },
+                      "content": {
+                        "alias": "QueryInfluxDataContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/InfluxData/content",
+                        "sub_topics": {
+                          "<dataName>": {
+                            "alias": "QueryInfluxDataChunk",
+                            "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>--<measurement>",
+                            "qos": 1,
+                            "variables": [
+                              "dataName"
+                            ],
+                            "subscribe_roles": [
+                              "0",
+                              "1",
+                              "2",
+                              "3",
+                              "4"
+                            ],
+                            "publish_roles": [
+                              "131"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SessionByYearMonth": {
+                    "alias": "QuerySessionByYearMonth",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/SessionByYearMonth",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QuerySessionByYearMonthGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/QuerySessionByYearMonth/get",
+                        "subscribe_roles": [
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "content": {
+                        "alias": "QuerySessionByYearMonthContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/QuerySessionByYearMonth/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ],
+                        "publish_roles": [
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "SessionByDayRange": {
+                    "alias": "QuerySessionByDayRange",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/SessionByDayRange",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QuerySessionByDayRangeGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/SessionByDayRange/get",
+                        "subscribe_roles": [
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "content": {
+                        "alias": "QuerySessionByDayRangeContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/SessionByDayRange/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ],
+                        "publish_roles": [
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "TrackBySession": {
+                    "alias": "QueryTrackBySession",
+                    "description": "request topic for retrieving session related track",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryTrackBySessionGet",
+                        "description": "topic for making the request giving a session",
+                        "subscribe_roles": [
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "content": {
+                        "alias": "QueryTrackBySessionContent",
+                        "description": "response topic after the 'get' one",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ],
+                        "publish_roles": [
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "LapCounterLayouts": {
+                    "alias": "QueryLapCounterLayouts",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLayouts",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryLapCounterLayoutsGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLayouts/get",
+                        "subscribe_roles": [
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryLapCounterLayoutsSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLayouts/set"
+                      },
+                      "content": {
+                        "alias": "QueryLapCounterLayoutsContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLayouts/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ],
+                        "publish_roles": [
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "LapCounterTimes": {
+                    "alias": "QueryLapCounterTimes",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterTimes",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryLapCounterTimesGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterTimes/get",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryLapCounterTimesSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterTimes/set"
+                      },
+                      "content": {
+                        "alias": "QueryLapCounterTimesContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterTimes/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "LapCounterLapRecords": {
+                    "alias": "QueryLapCounterLapRecords",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLapRecords",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryLapCounterLapRecordsGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLapRecords/get",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryLapCounterLapRecordsSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLapRecords/set"
+                      },
+                      "content": {
+                        "alias": "QueryLapCounterLapRecordsContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/LapCounterLapRecords/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "GpsOrigins": {
+                    "alias": "QueryGpsOrigins",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/GpsOrigins",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryGpsOriginsGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/GpsOrigins/get",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryGpsOriginsSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/GpsOrigins/set"
+                      },
+                      "content": {
+                        "alias": "QueryGpsOriginsContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/GpsOrigins/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "baseline": {
+                    "alias": "QueryBaseline",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/baseline",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "128",
+                      "129",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryBaselineGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/baseline/get",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryBaselineSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/baseline/set"
+                      },
+                      "content": {
+                        "alias": "QueryBaselineContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/baseline/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "128",
+                          "129",
+                          "131"
+                        ]
+                      }
+                    }
+                  },
+                  "customPlots": {
+                    "alias": "QueryCustomPlots",
+                    "description": "<vehicleId>/<deviceId>/query/<transactionId>/customPlots",
+                    "subscribe_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "publish_roles": [
+                      "0",
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "131"
+                    ],
+                    "sub_topics": {
+                      "get": {
+                        "alias": "QueryCustomPlotsGet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/customPlots/get",
+                        "subscribe_roles": [
+                          "131"
+                        ],
+                        "publish_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "set": {
+                        "alias": "QueryCustomPlotsSet",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/customPlots/set"
+                      },
+                      "content": {
+                        "alias": "QueryCustomPlotsContent",
+                        "description": "<vehicleId>/<deviceId>/query/<transactionId>/customPlots/content",
+                        "subscribe_roles": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ],
+                        "publish_roles": [
+                          "131"
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           }
-        }
-      },
-      "simulator": {
-        "alias": "Simulator",
-        "description": "data from and to the simulator",
-        "qos": 0,
-        "retain": false,
-        "subscribe_roles": ["0", "1", "2", "3", "4"],
-        "publish_roles": ["0", "1", "2", "3", "4"],
-        "sub_topics": {
-          "inputs": {
-            "alias": "SimulatorInputs"
-          },
-          "outputs": {
-            "alias": "SimulatorOutputs"
-          },
-          "initialState": {
-            "alias": "SimulatorInitialState"
+        },
+        "simulator": {
+          "alias": "Simulator",
+          "description": "data from and to the simulator",
+          "qos": 0,
+          "retain": false,
+          "subscribe_roles": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "publish_roles": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "sub_topics": {
+            "inputs": {
+              "alias": "SimulatorInputs"
+            },
+            "outputs": {
+              "alias": "SimulatorOutputs"
+            },
+            "initialState": {
+              "alias": "SimulatorInitialState"
+            }
           }
         }
       }
