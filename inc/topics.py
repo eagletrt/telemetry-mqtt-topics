@@ -151,6 +151,7 @@ class Topic(Enum):
     query_influx_data_get = auto(),
     query_influx_data_set = auto(),
     query_influx_data_content = auto(),
+    query_influx_data_network = auto(),
     query_influx_data_chunk = auto(),
     query_session_by_year_month = auto(),
     query_session_by_year_month_get = auto(),
@@ -744,8 +745,12 @@ def GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId):
     topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content"
     return topic
 
-def GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName):
-    topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + dataName
+def GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network):
+    topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + network
+    return topic
+
+def GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement):
+    topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + network + "/" + measurement
     return topic
 
 def GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId):
@@ -879,7 +884,7 @@ def GetTopicQueryCustomPlotsSet(vehicleId, deviceId, transactionId):
 def GetTopicQueryCustomPlotsContent(vehicleId, deviceId, transactionId):
     topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "customPlots/content"
     return topic
-def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
+def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, network, measurement):
     ret = []
 
     match role:
@@ -1011,7 +1016,8 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))
@@ -1168,7 +1174,8 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))
@@ -1321,7 +1328,8 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))
@@ -1474,7 +1482,8 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))
@@ -1627,7 +1636,8 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))
@@ -1922,7 +1932,7 @@ def GetSubscribeTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicQueryCustomPlotsSet(vehicleId, deviceId, transactionId))
             return ret
 
-def GetPublishTopics(role, vehicleId, deviceId, transactionId, dataName):
+def GetPublishTopics(role, vehicleId, deviceId, transactionId, network, measurement):
     ret = []
 
     match role:
@@ -2804,7 +2814,8 @@ def GetPublishTopics(role, vehicleId, deviceId, transactionId, dataName):
             ret.append(GetTopicActionLapCounterTrackContent(vehicleId, deviceId))
             ret.append(GetTopicQuery(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQueryInfluxStatus(vehicleId, deviceId, transactionId))
-            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName))
+            ret.append(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network))
+            ret.append(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement))
             ret.append(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId))
             ret.append(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId))

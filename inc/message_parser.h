@@ -16,12 +16,13 @@ public:
     
     struct Variables
     {
-        Variables(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName);
+        Variables(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement);
 
         std::string vehicleId;
         std::string deviceId;
         std::string transactionId;
-        std::string dataName;
+        std::string network;
+        std::string measurement;
     };
 
 private:

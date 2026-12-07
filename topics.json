@@ -3592,9 +3592,9 @@
         ]
     },
     {
-        "topic": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<dataName>",
-        "alias": "QueryInfluxDataChunk",
-        "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>--<measurement>",
+        "topic": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>",
+        "alias": "QueryInfluxDataNetwork",
+        "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>",
         "qos": 1,
         "subscribe_roles": [
             "0",
@@ -3611,7 +3611,31 @@
             "vehicleId",
             "deviceId",
             "transactionId",
-            "dataName"
+            "network"
+        ]
+    },
+    {
+        "topic": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>/<measurement>",
+        "alias": "QueryInfluxDataChunk",
+        "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>/<measurement>, gzip CSV chunk",
+        "qos": 1,
+        "subscribe_roles": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+        ],
+        "publish_roles": [
+            "131"
+        ],
+        "retain": false,
+        "variables": [
+            "vehicleId",
+            "deviceId",
+            "transactionId",
+            "network",
+            "measurement"
         ]
     },
     {

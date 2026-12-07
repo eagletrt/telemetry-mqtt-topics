@@ -1112,14 +1112,22 @@ vehicleIddeviceIdtransactionId
 - **Retain**: No
 - **Variables**:
 vehicleIddeviceIdtransactionId
-## QueryInfluxDataChunk
-### &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;dataName>
-> &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;network>--&lt;measurement>
+## QueryInfluxDataNetwork
+### &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;network>
+> &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;network>
 - **Quality of Service**: 1
 - **Subscribe Roles**: 0 1 2 3 4 - **Publish Roles**: 131 
 - **Retain**: No
 - **Variables**:
-vehicleIddeviceIdtransactionIddataName
+vehicleIddeviceIdtransactionIdnetwork
+## QueryInfluxDataChunk
+### &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;network>/&lt;measurement>
+> &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/data/content/&lt;network>/&lt;measurement>, gzip CSV chunk
+- **Quality of Service**: 1
+- **Subscribe Roles**: 0 1 2 3 4 - **Publish Roles**: 131 
+- **Retain**: No
+- **Variables**:
+vehicleIddeviceIdtransactionIdnetworkmeasurement
 ## QuerySessionByYearMonth
 ### &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/SessionByYearMonth
 > &lt;vehicleId>/&lt;deviceId>/query/&lt;transactionId>/SessionByYearMonth

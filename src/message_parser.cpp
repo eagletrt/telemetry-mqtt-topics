@@ -4,8 +4,8 @@
 
 namespace MQTTTopics
 {
-MessageParser::Variables::Variables(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName) :
-    vehicleId(vehicleId), deviceId(deviceId), transactionId(transactionId), dataName(dataName) {}
+MessageParser::Variables::Variables(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement) :
+    vehicleId(vehicleId), deviceId(deviceId), transactionId(transactionId), network(network), measurement(measurement) {}
 
 void MessageParser::TopicNode::addNode(const std::string& topic) {
     if(topic.empty()) {
@@ -75,7 +75,9 @@ void MessageParser::TopicNode::findNodesVariablesRec(const std::string& topic, c
                 match = true;
             } else if(next.first == "<transactionId>" && subTopic == variables.transactionId) {
                 match = true;
-            } else if(next.first == "<dataName>" && subTopic == variables.dataName) {
+            } else if(next.first == "<network>" && subTopic == variables.network) {
+                match = true;
+            } else if(next.first == "<measurement>" && subTopic == variables.measurement) {
                 match = true;
             }
 
@@ -230,7 +232,8 @@ MessageParser::MessageParser() {
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/get");
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/set");
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/content");
-    this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/content/<dataName>");
+    this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>");
+    this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>/<measurement>");
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/SessionByYearMonth");
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/SessionByYearMonth/get");
     this->tree.addNode("<vehicleId>/<deviceId>/query/<transactionId>/SessionByYearMonth/content");

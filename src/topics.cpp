@@ -5,7 +5,7 @@ namespace MQTTTopics
 TopicMessage::TopicMessage(std::string&& topic, int qos, bool retain) :
     topic(topic), qos(qos), retain(retain) {}
 
-std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName) {
+std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement) {
     std::vector<TopicMessage> ret;
     
     switch(role) {
@@ -137,7 +137,8 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
         ret.emplace_back(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -294,7 +295,8 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
         ret.emplace_back(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -447,7 +449,8 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
         ret.emplace_back(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -600,7 +603,8 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
         ret.emplace_back(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -753,7 +757,8 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
         ret.emplace_back(GetTopicQueryInfluxDataGet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -1052,7 +1057,7 @@ std::vector<TopicMessage> GetSubscribeTopics(Role role, const std::string& vehic
     return ret;
 }
 
-std::vector<TopicMessage> GetPublishTopics(Role role, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName) {
+std::vector<TopicMessage> GetPublishTopics(Role role, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement) {
     std::vector<TopicMessage> ret;
     
     switch(role) {
@@ -1934,7 +1939,8 @@ std::vector<TopicMessage> GetPublishTopics(Role role, const std::string& vehicle
         ret.emplace_back(GetTopicActionLapCounterTrackContent(vehicleId, deviceId));
         ret.emplace_back(GetTopicQuery(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQueryInfluxStatus(vehicleId, deviceId, transactionId));
-        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName));
+        ret.emplace_back(GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network));
+        ret.emplace_back(GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement));
         ret.emplace_back(GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByYearMonthContent(vehicleId, deviceId, transactionId));
         ret.emplace_back(GetTopicQuerySessionByDayRange(vehicleId, deviceId, transactionId));
@@ -2100,6 +2106,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -2278,6 +2285,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -2454,6 +2462,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -2634,6 +2643,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -2814,6 +2824,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -3027,6 +3038,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -3207,6 +3219,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -3373,6 +3386,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -3581,6 +3595,7 @@ bool CanSubscribe(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -3767,6 +3782,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::action_baseline_config_content:
             case Topic::action_handcart_settings_content:
             case Topic::raw_json_config_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -3948,6 +3964,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::raw_json_config_content:
             case Topic::action_can_send:
             case Topic::action_can_send_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -4129,6 +4146,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::action_rtcm_source_set:
             case Topic::action_can_send:
             case Topic::action_can_send_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -4310,6 +4328,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::action_rtcm_source_set:
             case Topic::action_can_send:
             case Topic::action_can_send_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -4491,6 +4510,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::action_rtcm_source_set:
             case Topic::action_can_send:
             case Topic::action_can_send_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month_content:
             case Topic::query_session_by_day_range_content:
@@ -4658,6 +4678,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -4839,6 +4860,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -5006,6 +5028,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::query_influx_data_get:
             case Topic::query_influx_data_set:
             case Topic::query_influx_data_content:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_get:
@@ -5068,6 +5091,7 @@ bool CanPublish(Role role, Topic topic) {
             case Topic::action_lap_counter_track_content:
             case Topic::query:
             case Topic::query_influx_status:
+            case Topic::query_influx_data_network:
             case Topic::query_influx_data_chunk:
             case Topic::query_session_by_year_month:
             case Topic::query_session_by_year_month_content:
@@ -5230,7 +5254,7 @@ bool CanPublish(Role role, Topic topic) {
     return false;
 }
 
-TopicMessage GetTopic(Topic topic, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName) {
+TopicMessage GetTopic(Topic topic, const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement) {
     switch(topic) {
         case Topic::vehicle_id: 
             return GetTopicVehicleId(vehicleId);
@@ -5510,8 +5534,10 @@ TopicMessage GetTopic(Topic topic, const std::string& vehicleId, const std::stri
             return GetTopicQueryInfluxDataSet(vehicleId, deviceId, transactionId);
         case Topic::query_influx_data_content: 
             return GetTopicQueryInfluxDataContent(vehicleId, deviceId, transactionId);
+        case Topic::query_influx_data_network: 
+            return GetTopicQueryInfluxDataNetwork(vehicleId, deviceId, transactionId, network);
         case Topic::query_influx_data_chunk: 
-            return GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, dataName);
+            return GetTopicQueryInfluxDataChunk(vehicleId, deviceId, transactionId, network, measurement);
         case Topic::query_session_by_year_month: 
             return GetTopicQuerySessionByYearMonth(vehicleId, deviceId, transactionId);
         case Topic::query_session_by_year_month_get: 
@@ -6695,8 +6721,16 @@ TopicMessage GetTopicQueryInfluxDataContent(const std::string& vehicleId, const 
     return TopicMessage(std::move(topic), qos, retain);
 }
 
-TopicMessage GetTopicQueryInfluxDataChunk(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& dataName) {
-    std::string topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + dataName;
+TopicMessage GetTopicQueryInfluxDataNetwork(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network) {
+    std::string topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + network;
+    int qos = 1;
+    bool retain = false;
+
+    return TopicMessage(std::move(topic), qos, retain);
+}
+
+TopicMessage GetTopicQueryInfluxDataChunk(const std::string& vehicleId, const std::string& deviceId, const std::string& transactionId, const std::string& network, const std::string& measurement) {
+    std::string topic = vehicleId + "/" + deviceId + "/" + "query" + "/" + transactionId + "/" + "data/content" + "/" + network + "/" + measurement;
     int qos = 1;
     bool retain = false;
 

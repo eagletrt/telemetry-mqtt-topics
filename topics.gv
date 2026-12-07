@@ -138,7 +138,8 @@ graph {
 "data" -- "get";
 "data" -- "set";
 "data" -- "content";
-"content" -- "<dataName>";
+"content" -- "<network>";
+"<network>" -- "<measurement>";
 "<transactionId>" -- "SessionByYearMonth";
 "SessionByYearMonth" -- "get";
 "SessionByYearMonth" -- "content";
