@@ -1862,12 +1862,12 @@
                         "alias": "QueryInfluxDataContent",
                         "description": "<vehicleId>/<deviceId>/query/<transactionId>/InfluxData/content",
                         "sub_topics": {
-                          "<dataName>": {
-                            "alias": "QueryInfluxDataChunk",
-                            "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>--<measurement>",
+                          "<network>": {
+                            "alias": "QueryInfluxDataNetwork",
+                            "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>",
                             "qos": 1,
                             "variables": [
-                              "dataName"
+                              "network"
                             ],
                             "subscribe_roles": [
                               "0",
@@ -1878,7 +1878,27 @@
                             ],
                             "publish_roles": [
                               "131"
-                            ]
+                            ],
+                            "sub_topics": {
+                              "<measurement>": {
+                                "alias": "QueryInfluxDataChunk",
+                                "description": "<vehicleId>/<deviceId>/query/<transactionId>/data/content/<network>/<measurement>, gzip CSV chunk",
+                                "qos": 1,
+                                "variables": [
+                                  "measurement"
+                                ],
+                                "subscribe_roles": [
+                                  "0",
+                                  "1",
+                                  "2",
+                                  "3",
+                                  "4"
+                                ],
+                                "publish_roles": [
+                                  "131"
+                                ]
+                              }
+                            }
                           }
                         }
                       }
