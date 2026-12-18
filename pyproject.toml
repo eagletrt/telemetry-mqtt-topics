@@ -1,0 +1,15 @@
+# Lint settings of the generator and of the Python code it generates: the same
+# as in the projects that use the generated code, such as influx-logger.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# The generator scripts import each other as top-level modules.
+src = ["src/generator"]
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "I", "N"]
+
+[tool.pylint.main]
+# The generator scripts import each other as top-level modules.
+source-roots = ["src/generator"]

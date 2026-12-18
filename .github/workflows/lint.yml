@@ -1,0 +1,45 @@
+name: Python lint
+
+# Checks that the generator and the Python code it generates pass the same
+# ruff, yapf and pylint checks as the projects that use the generated code.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "dev" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get install -y graphviz
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt ruff pylint
+
+      - name: Run generator
+        run: python3 src/generator/main.py . out
+
+      # out/ is in .gitignore, which ruff respects by default.
+      - name: Run ruff check
+        run: ruff check --no-respect-gitignore src/generator out
+
+      - name: Check yapf formatting
+        run: yapf --diff --recursive src/generator out
+
+      - name: Analyse the code with pylint
+        run: pylint src/generator out
