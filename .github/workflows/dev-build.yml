@@ -1,10 +1,12 @@
-name: Generate MQTT topics dev-build
+# TEST ONLY: builds feat/python-std into build-python-std. Restore the dev ->
+# dev-build version of this workflow before merging.
+name: Generate MQTT topics build-python-std
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - dev
+      - feat/python-std
 
 jobs:
   library:
@@ -27,17 +29,22 @@ jobs:
           cp -R out/* /tmp/workspace
 
       - uses: actions/checkout@v2
-        with:
-          ref: dev-build
 
       - name: Push generated files
         id: commit
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git rm -r --ignore-unmatch */*
+          # Create build-python-std, with only the generated files, on the first run.
+          if git ls-remote --exit-code --heads origin build-python-std; then
+            git fetch --depth 1 origin build-python-std
+            git checkout -B build-python-std FETCH_HEAD
+          else
+            git checkout --orphan build-python-std
+          fi
+          git rm -r -q -f --ignore-unmatch .
           rm -rf *
           cp -r /tmp/workspace/* .
           git add .
-          if [[ $(git status --porcelain) ]]; then git commit -am "chore: automatically generated files" && git push; fi
+          if [[ $(git status --porcelain) ]]; then git commit -m "chore: automatically generated files" && git push origin HEAD:build-python-std; fi
           echo "::set-output name=HASH::$(git rev-parse HEAD)"
