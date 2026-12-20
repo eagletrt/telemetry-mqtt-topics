@@ -27,6 +27,7 @@ jobs:
           python3 src/generator/main.py . out
           mkdir -p /tmp/workspace
           cp -R out/* /tmp/workspace
+          cp .github/build.gitignore /tmp/workspace/.gitignore
 
       - uses: actions/checkout@v2
 
@@ -44,7 +45,7 @@ jobs:
           fi
           git rm -r -q -f --ignore-unmatch .
           rm -rf *
-          cp -r /tmp/workspace/* .
+          cp -r /tmp/workspace/. .
           git add .
           if [[ $(git status --porcelain) ]]; then git commit -m "chore: automatically generated files" && git push origin HEAD:build-python-std; fi
           echo "::set-output name=HASH::$(git rev-parse HEAD)"
