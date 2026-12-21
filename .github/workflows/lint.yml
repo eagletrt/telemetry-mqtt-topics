@@ -2,11 +2,13 @@ name: Python lint
 
 # Checks that the generator and the Python code it generates pass the same
 # ruff, yapf and pylint checks as the projects that use the generated code.
+#
+# Pushes to main and dev are linted by dev.yml and dev-build.yml, which call
+# this workflow before publishing the generated files.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ "main", "dev" ]
+  workflow_call:
   pull_request:
     branches: [ "main", "dev" ]
 

@@ -1,51 +1,77 @@
-# TEST ONLY: builds feat/python-std into build-python-std. Restore the dev ->
-# dev-build version of this workflow before merging.
-name: Generate MQTT topics build-python-std
+name: Generate MQTT topics dev-build
+
+# Generates the library from dev and publishes it on the dev-build branch,
+# after the lint checks pass. dev.yml does the same for main and build.
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - feat/python-std
+      - dev
+
+env:
+  BUILD_BRANCH: dev-build
+
+# One publish at a time, so that pushes to the build branch never race.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+
   library:
+    needs: lint
+    # A manual run from another branch must not publish that branch's code.
+    if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.x
-          
+          python-version: "3.14"
+
       - name: Run generator
         run: |
           sudo apt-get install -y graphviz
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
           python3 src/generator/main.py . out
-          mkdir -p /tmp/workspace
-          cp -R out/* /tmp/workspace
-          cp .github/build.gitignore /tmp/workspace/.gitignore
+          mkdir -p "$RUNNER_TEMP/workspace"
+          cp -R out/. "$RUNNER_TEMP/workspace"
+          cp .github/build.gitignore "$RUNNER_TEMP/workspace/.gitignore"
 
-      - uses: actions/checkout@v2
+      - name: Check out repository for publishing
+        uses: actions/checkout@v7
 
       - name: Push generated files
         id: commit
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          # Create build-python-std, with only the generated files, on the first run.
-          if git ls-remote --exit-code --heads origin build-python-std; then
-            git fetch --depth 1 origin build-python-std
-            git checkout -B build-python-std FETCH_HEAD
+          # Create the build branch, with only the generated files, on the first run.
+          if git ls-remote --exit-code --heads origin "$BUILD_BRANCH"; then
+            git fetch --depth 1 origin "$BUILD_BRANCH"
+            git checkout -B "$BUILD_BRANCH" FETCH_HEAD
           else
-            git checkout --orphan build-python-std
+            git checkout --orphan "$BUILD_BRANCH"
           fi
           git rm -r -q -f --ignore-unmatch .
-          rm -rf *
-          cp -r /tmp/workspace/. .
+          rm -rf ./*
+          cp -r "$RUNNER_TEMP/workspace/." .
           git add .
-          if [[ $(git status --porcelain) ]]; then git commit -m "chore: automatically generated files" && git push origin HEAD:build-python-std; fi
-          echo "::set-output name=HASH::$(git rev-parse HEAD)"
+          if [[ -n $(git status --porcelain) ]]; then
+            git commit -m "chore: automatically generated files"
+            git push origin "HEAD:$BUILD_BRANCH"
+          fi
+          echo "HASH=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
